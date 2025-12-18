@@ -1,0 +1,22 @@
+# French Quiz Questions File
+# Format: question|option1|option2|option3|option4|correct_answer_number
+# Example: What is "Hello" in French?|Bonjour|Au revoir|Merci|S'il vous plaît|1
+
+# Add your questions below (one per line):
+# French Quiz Questions File
+# Format: question|option1|option2|option3|option4|correct_answer_number
+(Nouns) What is the masculine plural form of le chien?|les chien|les chiens|le chiens|des chien|2
+(Past Tense) What is the conjugation for the past tense of “je parler”?|je parlai|j’ai parlé|je parle|j’avais parlé|2
+(Futur Simple) What is the future tense of “nous parler”?|nous parlerions|nous parlons|nous parlerons|nous avons parlé|3
+(Past Tense) What is the conjugation for the past tense of “tu finir”?|tu finissais|tu finis|tu as fini|tu avais fini|3
+(Nouns) What is the feminine plural form of le garçon?|les garçons|les garçones|les filles|les garçonnes|3
+(Futur Simple) What is the future tense of “il venir”?|il vient|il viendra|il venira|il est venu|2
+(Futur Simple) What is the future tense of “vous pouvoir”?|vous pouvez|vous pourriez|vous pourrez|vous pouvrez|3
+(Nouns) What is the masculine plural form of la table?|les tables|les tablés|not possible|les table|3
+(Futur Simple) What is the future tense of “on savoir”?|on saura|on savera|on sait|on a su|1
+(Futur Simple) What is the future tense of “ils voir”?|ils voient|ils verront|ils voieront|ils ont vu|2
+(Nouns) What is the feminine plural form of un étudiant?|des étudiant|des étudiantes|les étudiants|des étudiante|2
+(Nouns) What is the masculine plural form of une étudiante?|des étudiants|des étudianes|les étudiantes|des étudiant|1
+(Past Tense) What is the conjugation for the past tense of “je avoir”?|j’avais|j’ai eu|je eus|j’ai avoir|2
+(Past Tense) What is the conjugation for the past tense of “tu savoir”?|tu savais|tu as su|tu sais|tu avais su|2
+(Past Tense) What is the conjugation for the past tense of “on recevoir”?|on recevait|on a reçu|on a recevu|on recevra|2
