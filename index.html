@@ -609,6 +609,7 @@
             canShoot: true,
             shootCooldown: 300,
             currentWeapon: 0,
+            positionStats: [0, 0, 0, 0], // Track how many times correct answer appears in each position
             weapons: [
                 {
                     name: "🔫 Quiz Pistol",
@@ -1022,7 +1023,49 @@
             if (gameState.questions.length === 0) return;
 
             const randomIndex = Math.floor(Math.random() * gameState.questions.length);
-            gameState.currentQuestion = gameState.questions[randomIndex];
+            const originalQuestion = gameState.questions[randomIndex];
+            
+            console.log('BEFORE SHUFFLE:');
+            console.log('Original options:', originalQuestion.options);
+            console.log('Original correct index:', originalQuestion.correct);
+            console.log('Original correct answer:', originalQuestion.options[originalQuestion.correct]);
+            
+            // Shuffle the options to randomize answer positions
+            const shuffledOptions = [...originalQuestion.options];
+            const correctOption = originalQuestion.options[originalQuestion.correct];
+            
+            console.log('Correct option stored:', correctOption);
+            
+            // Fisher-Yates shuffle
+            for (let i = shuffledOptions.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                console.log(`Swap ${i} with ${j}: "${shuffledOptions[i]}" <-> "${shuffledOptions[j]}"`);
+                [shuffledOptions[i], shuffledOptions[j]] = [shuffledOptions[j], shuffledOptions[i]];
+            }
+            
+            console.log('AFTER SHUFFLE:');
+            console.log('Shuffled options:', shuffledOptions);
+            
+            // Find new position of correct answer
+            const newCorrectIndex = shuffledOptions.indexOf(correctOption);
+            
+            console.log('Looking for:', correctOption);
+            console.log('Found at index:', newCorrectIndex);
+            
+            // Track position statistics
+            gameState.positionStats[newCorrectIndex]++;
+            
+            const colors = ['RED (0)', 'GREEN (1)', 'BLUE (2)', 'YELLOW (3)'];
+            console.log(`Question: ${originalQuestion.question.substring(0, 50)}...`);
+            console.log(`Correct answer: "${correctOption}" at position ${newCorrectIndex} - ${colors[newCorrectIndex]}`);
+            console.log(`Distribution so far: Red=${gameState.positionStats[0]}, Green=${gameState.positionStats[1]}, Blue=${gameState.positionStats[2]}, Yellow=${gameState.positionStats[3]}`);
+            console.log('---');
+            
+            gameState.currentQuestion = {
+                question: originalQuestion.question,
+                options: shuffledOptions,
+                correct: newCorrectIndex
+            };
 
             document.getElementById('question-display').textContent = gameState.currentQuestion.question;
             createTargetBoxes();
